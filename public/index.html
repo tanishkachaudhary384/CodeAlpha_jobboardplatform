@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Board Platform</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Job Board Platform</h1>
+    <p>Post jobs, search listings, upload resumes, and apply from a single interface.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Create Employer</h2>
+      <form id="employer-form">
+        <input type="text" name="name" placeholder="Employer name" required />
+        <input type="email" name="email" placeholder="Email" required />
+        <input type="text" name="company" placeholder="Company" required />
+        <button type="submit">Create Employer</button>
+      </form>
+      <div id="employer-message" class="message"></div>
+    </section>
+
+    <section class="card">
+      <h2>Create Candidate</h2>
+      <form id="candidate-form">
+        <input type="text" name="name" placeholder="Candidate name" required />
+        <input type="email" name="email" placeholder="Email" required />
+        <input type="text" name="phone" placeholder="Phone" />
+        <input type="text" name="headline" placeholder="Headline" />
+        <button type="submit">Create Candidate</button>
+      </form>
+      <div id="candidate-message" class="message"></div>
+    </section>
+
+    <section class="card">
+      <h2>Post Job</h2>
+      <form id="job-form">
+        <select name="employerId" required></select>
+        <input type="text" name="title" placeholder="Job title" required />
+        <textarea name="description" placeholder="Job description" required></textarea>
+        <input type="text" name="location" placeholder="Location" required />
+        <input type="text" name="employmentType" placeholder="Employment type (Full-time, Part-time, Contract)" required />
+        <input type="text" name="salaryRange" placeholder="Salary range" />
+        <label><input type="checkbox" name="isRemote" /> Remote friendly</label>
+        <button type="submit">Post Job</button>
+      </form>
+      <div id="job-message" class="message"></div>
+    </section>
+
+    <section class="card">
+      <h2>Search Jobs</h2>
+      <form id="search-form">
+        <input type="text" name="search" placeholder="Search title or description" />
+        <input type="text" name="location" placeholder="Location" />
+        <input type="text" name="employmentType" placeholder="Employment type" />
+        <label><input type="checkbox" name="isRemote" /> Remote only</label>
+        <button type="submit">Search</button>
+      </form>
+      <div id="job-results"></div>
+    </section>
+
+    <section class="card">
+      <h2>Resume Upload</h2>
+      <form id="resume-form" enctype="multipart/form-data">
+        <select name="candidateId" required></select>
+        <input type="file" name="resume" accept=".pdf,.doc,.docx" required />
+        <button type="submit">Upload Resume</button>
+      </form>
+      <div id="resume-message" class="message"></div>
+    </section>
+
+    <section class="card">
+      <h2>Apply for Job</h2>
+      <form id="apply-form">
+        <select name="candidateId" required></select>
+        <select name="jobListingId" required></select>
+        <select name="resumeId" required></select>
+        <textarea name="coverLetter" placeholder="Cover letter"></textarea>
+        <button type="submit">Submit Application</button>
+      </form>
+      <div id="application-message" class="message"></div>
+    </section>
+
+    <section class="card">
+      <h2>Recent Applications</h2>
+      <div id="application-list"></div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
